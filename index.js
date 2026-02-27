@@ -179,7 +179,7 @@ app.delete("/states/:id", (req, res) => {
     return res.status(404).json({ message: "State not found" });
   }
   states.splice(index, 1);
-  res.status(204).send();
+  res.status(204).send("Deleted");
 });
 
 app.delete("/states/name/:stateName", (req, res) => {
@@ -189,10 +189,10 @@ app.delete("/states/name/:stateName", (req, res) => {
     return res.status(404).json({ message: "State not found" });
   }
   states.splice(index, 1);
-  res.status(204).send();
+  res.status(204).send("Deleted");
 });
 
-app.delete("/state/low-literacy/:percentage", (req, res) => {
+app.delete("/states/low-literacy/:percentage", (req, res) => {
   const percentage = Number(req.params.percentage);
   let count = 0;
   for (let i = states.length - 1; i >= 0; i--) {
