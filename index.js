@@ -130,52 +130,37 @@ app.put("/states/:id/population",(req,res)=>{
     res.status(200).json(states[index]);
 })
 
-app.patch("/states/:id/literacy", (req, res) => {
-
-    const id = req.params.id;
-    let index = -1;
-
-    for (let i = 0; i < states.length; i++) {
-        if (states[i].id == id) {
-            index = i;
-            break;
+app.patch("/states/:id/literacy",(req,res)=>{
+    const id=req.params.id
+    let index=-1
+    for(let i=0;i<states.length;i++){
+        if(states[i].id==id){
+            index=i
+            break
         }
     }
-
-    if (index == -1) {
+    if(index==-1){
         return res.status(404).json({ message: "State not found" });
     }
-    if (req.body.literacyRate !== undefined) {
-        states[index].literacyRate = req.body.literacyRate;
-    }
-
+    states[index].literacyRate=req.body.literacyRate
     res.status(200).json(states[index]);
+})
 
-});
-
-app.patch("/states/:id/gdp", (req, res) => {
-
-    const id = req.params.id;
-    let index = -1;
-
-    for (let i = 0; i < states.length; i++) {
-        if (states[i].id == id) {
-            index = i;
-            break;
+app.patch("/states/:id/gdp",(req,res)=>{
+    const id=req.params.id
+    let index=-1
+    for(let i=0;i<states.length;i++){
+        if(states[i].id==id){
+            index=i
+            break
         }
     }
-
-    if (index == -1) {
+    if(index==-1){
         return res.status(404).json({ message: "State not found" });
     }
-
-    if (req.body.gdp !== undefined) {
-        states[index].gdp = req.body.gdp;
-    }
-
+    states[index].gdp=req.body.gdp
     res.status(200).json(states[index]);
-
-});
+})
 
 app.patch("/states/:id", (req, res) => {
   const id = parseInt(req.params.id);
